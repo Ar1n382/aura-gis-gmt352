@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 540" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+        <!-- Connectors -->
+        <line x1="220" y1="95" x2="320" y2="95" stroke="#334155" stroke-width="1.8"/>
+        <text x="232" y="88" font-size="10" font-weight="bold" fill="#0f766e">1</text>
+        <text x="302" y="88" font-size="10" font-weight="bold" fill="#0f766e">N</text>
+        <text x="248" y="110" font-size="9" fill="#475569">records</text>
+
+        <line x1="430" y1="165" x2="430" y2="230" stroke="#334155" stroke-width="1.8"/>
+        <text x="436" y="182" font-size="10" font-weight="bold" fill="#0f766e">N</text>
+        <text x="436" y="222" font-size="10" font-weight="bold" fill="#0f766e">1</text>
+        <text x="438" y="202" font-size="9" fill="#475569">snaps to</text>
+
+        <line x1="540" y1="95" x2="640" y2="95" stroke="#334155" stroke-width="1.8"/>
+        <text x="550" y="88" font-size="10" font-weight="bold" fill="#0f766e">1</text>
+        <text x="616" y="88" font-size="10" font-weight="bold" fill="#0f766e">0..N</text>
+        <text x="568" y="110" font-size="9" fill="#475569">triggers</text>
+
+        <line x1="740" y1="165" x2="740" y2="230" stroke="#334155" stroke-width="1.8"/>
+        <text x="746" y="182" font-size="10" font-weight="bold" fill="#0f766e">N</text>
+        <text x="746" y="222" font-size="10" font-weight="bold" fill="#0f766e">1</text>
+        <text x="748" y="202" font-size="9" fill="#475569">applies to</text>
+
+        <line x1="640" y1="305" x2="540" y2="305" stroke="#334155" stroke-width="1.8"/>
+        <text x="625" y="298" font-size="10" font-weight="bold" fill="#0f766e">1</text>
+        <text x="548" y="298" font-size="10" font-weight="bold" fill="#0f766e">N</text>
+        <text x="562" y="320" font-size="9" fill="#475569">contains</text>
+
+        <line x1="740" y1="380" x2="740" y2="425" stroke="#334155" stroke-width="1.8"/>
+        <text x="746" y="396" font-size="10" font-weight="bold" fill="#0f766e">1</text>
+        <text x="746" y="418" font-size="10" font-weight="bold" fill="#0f766e">N</text>
+        <text x="748" y="408" font-size="9" fill="#475569">computes</text>
+
+        <line x1="430" y1="365" x2="430" y2="425" stroke="#334155" stroke-width="1.8"/>
+        <line x1="430" y1="425" x2="220" y2="425" stroke="#334155" stroke-width="1.8"/>
+        <text x="325" y="418" font-size="9" fill="#475569" text-anchor="middle">obstructs interpolation (spatial)</text>
+
+        <!-- Entity 1: MONITORING_STATION -->
+        <rect x="20" y="20" width="200" height="150" rx="6" fill="#ffffff" stroke="#163a5f" stroke-width="2"/>
+        <rect x="20" y="20" width="200" height="28" rx="6" fill="#163a5f"/>
+        <text x="120" y="39" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">MONITORING_STATION</text>
+        <text x="30" y="64" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> station_id (INT)</text>
+        <text x="30" y="80" font-size="10" fill="#1e293b">station_type (FIXED|MOBILE)</text>
+        <text x="30" y="96" font-size="10" fill="#1e293b">sensor_model (VARCHAR)</text>
+        <text x="30" y="112" font-size="10" fill="#1e293b">last_calibrated_at (DATE)</text>
+        <text x="30" y="128" font-size="10" fill="#1e293b">reliability_weight (FLOAT)</text>
+        <text x="30" y="144" font-size="10" fill="#0f766e">geom (POINT, 4326)</text>
+        <text x="30" y="160" font-size="10" fill="#1e293b">is_active (BOOLEAN)</text>
+
+        <!-- Entity 2: AIR_QUALITY_READING -->
+        <rect x="320" y="15" width="220" height="150" rx="6" fill="#ffffff" stroke="#163a5f" stroke-width="2"/>
+        <rect x="320" y="15" width="220" height="28" rx="6" fill="#163a5f"/>
+        <text x="430" y="34" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">AIR_QUALITY_READING</text>
+        <text x="330" y="59" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> reading_id (BIGINT)</text>
+        <text x="330" y="75" font-size="10" fill="#1e293b"><tspan font-weight="bold">FK</tspan> station_id, segment_id</text>
+        <text x="330" y="91" font-size="10" fill="#1e293b">recorded_at (TIMESTAMP)</text>
+        <text x="330" y="107" font-size="10" fill="#1e293b">pm25_raw, pm25_corr (FLOAT)</text>
+        <text x="330" y="123" font-size="10" fill="#1e293b">pm10, rel_humidity (FLOAT)</text>
+        <text x="330" y="139" font-size="10" fill="#1e293b">temperature_c (FLOAT)</text>
+        <text x="330" y="155" font-size="10" fill="#0f766e">geom (POINT, 4326)</text>
+
+        <!-- Entity 3: HEALTH_ALERT -->
+        <rect x="640" y="20" width="200" height="145" rx="6" fill="#ffffff" stroke="#163a5f" stroke-width="2"/>
+        <rect x="640" y="20" width="200" height="28" rx="6" fill="#163a5f"/>
+        <text x="740" y="39" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">HEALTH_ALERT</text>
+        <text x="650" y="64" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> alert_id (INT)</text>
+        <text x="650" y="80" font-size="10" fill="#1e293b"><tspan font-weight="bold">FK</tspan> zone_id, reading_id</text>
+        <text x="650" y="96" font-size="10" fill="#1e293b">severity_level (VARCHAR)</text>
+        <text x="650" y="112" font-size="10" fill="#1e293b">issued_at (TIMESTAMP)</text>
+        <text x="650" y="128" font-size="10" fill="#1e293b">advisory_msg (TEXT)</text>
+        <text x="650" y="144" font-size="10" fill="#1e293b">is_resolved (BOOLEAN)</text>
+
+        <!-- Entity 4: ROAD_SEGMENT -->
+        <rect x="320" y="230" width="220" height="135" rx="6" fill="#ffffff" stroke="#163a5f" stroke-width="2"/>
+        <rect x="320" y="230" width="220" height="28" rx="6" fill="#163a5f"/>
+        <text x="430" y="249" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">ROAD_SEGMENT</text>
+        <text x="330" y="274" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> segment_id (INT)</text>
+        <text x="330" y="290" font-size="10" fill="#1e293b"><tspan font-weight="bold">FK</tspan> zone_id (INT)</text>
+        <text x="330" y="306" font-size="10" fill="#1e293b">road_name (VARCHAR)</text>
+        <text x="330" y="322" font-size="10" fill="#1e293b">road_class, traffic_tier</text>
+        <text x="330" y="338" font-size="10" fill="#0f766e">geom (LINESTRING, 4326)</text>
+        <text x="330" y="354" font-size="10" fill="#1e293b">length_m (FLOAT)</text>
+
+        <!-- Entity 5: DISTRICT_ZONE -->
+        <rect x="640" y="230" width="200" height="150" rx="6" fill="#ffffff" stroke="#163a5f" stroke-width="2"/>
+        <rect x="640" y="230" width="200" height="28" rx="6" fill="#163a5f"/>
+        <text x="740" y="249" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">DISTRICT_ZONE</text>
+        <text x="650" y="274" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> zone_id (INT)</text>
+        <text x="650" y="290" font-size="10" fill="#1e293b">district_name (VARCHAR)</text>
+        <text x="650" y="306" font-size="10" fill="#1e293b">population_count (INT)</text>
+        <text x="650" y="322" font-size="10" fill="#1e293b">vulnerable_ratio (FLOAT)</text>
+        <text x="650" y="338" font-size="10" fill="#1e293b">area_km2 (FLOAT)</text>
+        <text x="650" y="354" font-size="10" fill="#0f766e">geom (POLYGON, 4326)</text>
+
+        <!-- Entity 6: URBAN_BARRIER -->
+        <rect x="20" y="375" width="200" height="135" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <rect x="20" y="375" width="200" height="28" rx="6" fill="#0f766e"/>
+        <text x="120" y="394" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">URBAN_BARRIER</text>
+        <text x="30" y="419" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> barrier_id (INT)</text>
+        <text x="30" y="435" font-size="10" fill="#1e293b"><tspan font-weight="bold">FK</tspan> zone_id (INT)</text>
+        <text x="30" y="451" font-size="10" fill="#1e293b">building_height_m (FLOAT)</text>
+        <text x="30" y="467" font-size="10" fill="#1e293b">land_use_type (VARCHAR)</text>
+        <text x="30" y="483" font-size="10" fill="#0f766e">geom (POLYGON, 4326)</text>
+
+        <!-- Entity 7: SDG_EXPOSURE_METRIC -->
+        <rect x="610" y="425" width="230" height="105" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="2"/>
+        <rect x="610" y="425" width="230" height="28" rx="6" fill="#0f766e"/>
+        <text x="725" y="444" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">SDG_EXPOSURE_METRIC</text>
+        <text x="620" y="468" font-size="10" fill="#1e293b"><tspan font-weight="bold">PK</tspan> metric_id (INT) | <tspan font-weight="bold">FK</tspan> zone_id</text>
+        <text x="620" y="484" font-size="10" fill="#1e293b">period_start, period_end (DATE)</text>
+        <text x="620" y="500" font-size="10" fill="#1e293b">pop_weighted_pm25 (FLOAT)</text>
+        <text x="620" y="516" font-size="10" fill="#1e293b">who_exceedance_days (INT)</text>
+      </svg>

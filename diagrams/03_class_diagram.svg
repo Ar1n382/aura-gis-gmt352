@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 860 470" xmlns="http://www.w3.org/2000/svg" font-family="DejaVu Sans, sans-serif">
+        <!-- SensorPlatform (Abstract) -->
+        <rect x="40" y="20" width="210" height="125" fill="#ffffff" stroke="#163a5f" stroke-width="1.8"/>
+        <rect x="40" y="20" width="210" height="32" fill="#e2e8f0" stroke="#163a5f" stroke-width="1.8"/>
+        <text x="145" y="34" font-size="9.5" font-style="italic" fill="#475569" text-anchor="middle">&lt;&lt;abstract&gt;&gt;</text>
+        <text x="145" y="47" font-size="11" font-weight="bold" fill="#163a5f" text-anchor="middle">SensorPlatform</text>
+        <text x="48" y="68" font-size="9.5" fill="#1e293b">- stationId: int</text>
+        <text x="48" y="83" font-size="9.5" fill="#1e293b">- lastCalibratedAt: Date</text>
+        <text x="48" y="98" font-size="9.5" fill="#1e293b">- geom: Point</text>
+        <line x1="40" y1="106" x2="250" y2="106" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="48" y="122" font-size="9.5" fill="#1e293b">+ calcReliabilityWeight(): float</text>
+        <text x="48" y="137" font-size="9.5" fill="#1e293b">+ emitReading(): AirQualityReading</text>
+
+        <!-- Inheritance arrows -->
+        <polygon points="145,145 138,158 152,158" fill="#ffffff" stroke="#163a5f" stroke-width="1.6"/>
+        <line x1="145" y1="158" x2="145" y2="180" stroke="#163a5f" stroke-width="1.6"/>
+        <line x1="80" y1="180" x2="210" y2="180" stroke="#163a5f" stroke-width="1.6"/>
+        <line x1="80" y1="180" x2="80" y2="200" stroke="#163a5f" stroke-width="1.6"/>
+        <line x1="210" y1="180" x2="210" y2="200" stroke="#163a5f" stroke-width="1.6"/>
+
+        <!-- FixedStation -->
+        <rect x="15" y="200" width="130" height="80" fill="#ffffff" stroke="#163a5f" stroke-width="1.6"/>
+        <rect x="15" y="200" width="130" height="24" fill="#f4f7fa" stroke="#163a5f" stroke-width="1.6"/>
+        <text x="80" y="216" font-size="10.5" font-weight="bold" fill="#163a5f" text-anchor="middle">FixedStation</text>
+        <text x="22" y="240" font-size="9.5" fill="#1e293b">- agencyCode: str</text>
+        <text x="22" y="255" font-size="9.5" fill="#1e293b">- isReference: bool</text>
+        <text x="22" y="271" font-size="9.5" fill="#1e293b">+ fetchHourly(): void</text>
+
+        <!-- MobileVehicleSensor -->
+        <rect x="155" y="200" width="140" height="80" fill="#ffffff" stroke="#163a5f" stroke-width="1.6"/>
+        <rect x="155" y="200" width="140" height="24" fill="#f4f7fa" stroke="#163a5f" stroke-width="1.6"/>
+        <text x="225" y="216" font-size="10.5" font-weight="bold" fill="#163a5f" text-anchor="middle">MobileSensor</text>
+        <text x="162" y="240" font-size="9.5" fill="#1e293b">- vehicleHash: str</text>
+        <text x="162" y="255" font-size="9.5" fill="#1e293b">- routeId: str</text>
+        <text x="162" y="271" font-size="9.5" fill="#1e293b">+ snapToRoad(): void</text>
+
+        <!-- Association SensorPlatform -> AirQualityReading -->
+        <line x1="250" y1="80" x2="340" y2="80" stroke="#334155" stroke-width="1.6"/>
+        <text x="256" y="74" font-size="9.5" fill="#0f766e">1</text>
+        <text x="315" y="74" font-size="9.5" fill="#0f766e">0..*</text>
+
+        <!-- AirQualityReading -->
+        <rect x="340" y="20" width="215" height="135" fill="#ffffff" stroke="#163a5f" stroke-width="1.8"/>
+        <rect x="340" y="20" width="215" height="26" fill="#163a5f"/>
+        <text x="447" y="37" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">AirQualityReading</text>
+        <text x="348" y="62" font-size="9.5" fill="#1e293b">- readingId: long</text>
+        <text x="348" y="77" font-size="9.5" fill="#1e293b">- pm25Raw, pm25Corr: float</text>
+        <text x="348" y="92" font-size="9.5" fill="#1e293b">- relHumidity: float</text>
+        <text x="348" y="107" font-size="9.5" fill="#1e293b">- recordedAt: Timestamp</text>
+        <line x1="340" y1="115" x2="555" y2="115" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="348" y="131" font-size="9.5" fill="#1e293b">+ applyRHCorrection(): float</text>
+        <text x="348" y="146" font-size="9.5" fill="#1e293b">+ isValid(): bool</text>
+
+        <!-- SpatialInterpolator -->
+        <rect x="340" y="200" width="215" height="115" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+        <rect x="340" y="200" width="215" height="26" fill="#0f766e"/>
+        <text x="447" y="217" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">SpatialInterpolator</text>
+        <text x="348" y="242" font-size="9.5" fill="#1e293b">- timeWindowMin: int = 10</text>
+        <text x="348" y="257" font-size="9.5" fill="#1e293b">- gridResolutionM: float</text>
+        <line x1="340" y1="265" x2="555" y2="265" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="348" y="281" font-size="9.5" fill="#1e293b">+ interpolateWithBarriers(): Grid</text>
+        <text x="348" y="296" font-size="9.5" fill="#1e293b">+ weightByAge(readings): List</text>
+
+        <line x1="447" y1="155" x2="447" y2="200" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,3"/>
+
+        <!-- DistrictZone -->
+        <rect x="630" y="20" width="205" height="125" fill="#ffffff" stroke="#163a5f" stroke-width="1.8"/>
+        <rect x="630" y="20" width="205" height="26" fill="#163a5f"/>
+        <text x="732" y="37" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">DistrictZone</text>
+        <text x="638" y="62" font-size="9.5" fill="#1e293b">- zoneId: int</text>
+        <text x="638" y="77" font-size="9.5" fill="#1e293b">- districtName: str</text>
+        <text x="638" y="92" font-size="9.5" fill="#1e293b">- populationCount: int</text>
+        <text x="638" y="107" font-size="9.5" fill="#1e293b">- geom: Polygon</text>
+        <line x1="630" y1="115" x2="835" y2="115" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="638" y="131" font-size="9.5" fill="#1e293b">+ getCoverageDensity(): float</text>
+
+        <!-- SDGIndicatorCalculator -->
+        <rect x="630" y="200" width="205" height="115" fill="#ffffff" stroke="#0f766e" stroke-width="1.8"/>
+        <rect x="630" y="200" width="205" height="26" fill="#0f766e"/>
+        <text x="732" y="217" font-size="10.5" font-weight="bold" fill="#ffffff" text-anchor="middle">SDGIndicatorCalculator</text>
+        <text x="638" y="242" font-size="9.5" fill="#1e293b">- targetCode: str = "11.6.2"</text>
+        <text x="638" y="257" font-size="9.5" fill="#1e293b">- whoAnnualLimit: float = 5.0</text>
+        <line x1="630" y1="265" x2="835" y2="265" stroke="#cbd5e1" stroke-width="1"/>
+        <text x="638" y="281" font-size="9.5" fill="#1e293b">+ calcPopWeightedPM25(): float</text>
+        <text x="638" y="296" font-size="9.5" fill="#1e293b">+ evaluateCompliance(): str</text>
+
+        <line x1="555" y1="255" x2="630" y2="255" stroke="#334155" stroke-width="1.5"/>
+        <line x1="732" y1="145" x2="732" y2="200" stroke="#334155" stroke-width="1.5"/>
+
+        <!-- UrbanBarrier & AlertManager -->
+        <rect x="340" y="355" width="215" height="90" fill="#ffffff" stroke="#163a5f" stroke-width="1.6"/>
+        <rect x="340" y="355" width="215" height="24" fill="#f4f7fa" stroke="#163a5f" stroke-width="1.6"/>
+        <text x="447" y="371" font-size="10.5" font-weight="bold" fill="#163a5f" text-anchor="middle">UrbanBarrier</text>
+        <text x="348" y="395" font-size="9.5" fill="#1e293b">- barrierId: int</text>
+        <text x="348" y="410" font-size="9.5" fill="#1e293b">- buildingHeightM: float</text>
+        <text x="348" y="425" font-size="9.5" fill="#1e293b">- geom: Polygon</text>
+
+        <!-- Aggregation diamond -->
+        <polygon points="447,315 441,326 447,337 453,326" fill="#ffffff" stroke="#163a5f" stroke-width="1.5"/>
+        <line x1="447" y1="337" x2="447" y2="355" stroke="#163a5f" stroke-width="1.5"/>
+
+        <rect x="630" y="355" width="205" height="90" fill="#ffffff" stroke="#163a5f" stroke-width="1.6"/>
+        <rect x="630" y="355" width="205" height="24" fill="#f4f7fa" stroke="#163a5f" stroke-width="1.6"/>
+        <text x="732" y="371" font-size="10.5" font-weight="bold" fill="#163a5f" text-anchor="middle">AlertManager</text>
+        <text x="638" y="395" font-size="9.5" fill="#1e293b">- thresholdPM25: float</text>
+        <text x="638" y="415" font-size="9.5" fill="#1e293b">+ dispatchHealthAlert(): void</text>
+        <line x1="732" y1="315" x2="732" y2="355" stroke="#334155" stroke-width="1.5"/>
+      </svg>
