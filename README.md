@@ -2,7 +2,7 @@
 
 **Course:** GMT 352 — Geographical Information Systems (Hacettepe University, Department of Geomatics Engineering)  
 **Instructor:** Dr. Berk Anbaroğlu  
-**Student / Group:** [Arın / 2230674038]
+**Student / ID:** [Arın / 2230674038]
 
 ## Project Overview
 **AURA-GIS** is a geospatial engineering system designed to monitor urban particulate matter (PM2.5 and PM10) by fusing sparse fixed air quality reference stations with low-cost mobile sensors mounted on municipal transit vehicles, urban building barriers, and residential population grids.
