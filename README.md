@@ -15,27 +15,45 @@
 ### Scopus Reference
 Chiesa, S., Di Pietro, A., Pollino, M., & Taraglio, S. (2022). *Urban Air Pollutant Monitoring through a Low-Cost Mobile Device Connected to a Smart Road*. **ISPRS International Journal of Geo-Information**, 11(2), 132. https://doi.org/10.3390/ijgi11020132
 
-## Repository Structure
-```text
-aura-gis-gmt352/
-├── README.md
-├── docs/
-│   ├── GMT352_W1_W2_Report.pdf
-│   └── W1_W2_Requirements_and_Design.md
-├── diagrams/
-│   ├── 01_er_diagram.svg
-│   ├── 02_use_case_diagram.svg
-│   ├── 03_class_diagram.svg
-│   └── 04_sequence_diagram.svg
-├── sql/        # (W3) PostGIS DDL, >=200 rows/table, >=5 spatial queries
-├── data/       # (W3) Real-life Ankara & OSM datasets
-└── src/        # (W3) Python ETL & SDG 11.6.2 calculation scripts
+## Week 3 · PostGIS demonstration
+
+[Read the implementation and findings](docs/W3_Database_and_Queries.md) · [View seven SQL queries](sql/queries.sql) · [Inspect the results](results/queries.txt)
+
+The prototype estimates daily PM2.5 exposure in 474 road-containing grid cells across five Ankara sample areas. It combines **real OpenStreetMap roads and building footprints** with **simulated stations, measurements and residents**. The two-day exercise demonstrates population weighting for SDG 11.6.2. An official annual estimate would require representative observations and population data.
+
+![Five separate sample windows with simulated daily PM2.5 estimates and population-weighted means](docs/sample_areas.png)
+
+Roads and buildings © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0. The simulated pattern partly reflects cell numbering. See [data preparation and limitations](docs/W3_Database_and_Queries.md).
+
+### Reproduce the results
+
+Use PostgreSQL with PostGIS available and a role that can create the extension and schema. The scripts were tested on PostgreSQL 18. Run from the repository root in a dedicated demo database. **Rerunning replaces the seven demo tables in `aura_w3` and overwrites the result files.**
+
+```sh
+createdb aura_demo
+psql -X -q -d aura_demo -f sql/run.sql > results/queries.txt
+python3 src/weighted.py
 ```
+
+Skip the first command if the demo database already exists. The SQL workflow uses the included CSV files and runs offline. Python is optional for the independent summary.
+
+For **pgAdmin**, run `python3 src/bundle.py > AURA_W3_pgAdmin.sql` from the repository root. Open the generated file in Query Tool on a demo database and execute it. This version embeds both CSV inputs and skips file exports. To review individual queries, run the two SET statements in [queries.sql](sql/queries.sql) and the desired SELECT, excluding psql backslash commands.
+
+### Repository guide
+
+| Location | Contents |
+|---|---|
+| [docs](docs/) | [W1–W2 report](docs/GMT352_W1_W2_Report.pdf), [requirements](docs/W1_W2_Requirements_and_Design.md) and [W3 walkthrough](docs/W3_Database_and_Queries.md) |
+| [diagrams](diagrams/) | ER and three UML diagrams |
+| [data](data/) | Analysis cells and clipped OSM ways |
+| [sql](sql/) | Schema, sample data, spatial estimation, checks and use cases |
+| [src](src/) | Optional extraction, pgAdmin export, weighting and plotting scripts |
+| [results](results/) | [Daily CSV](results/exposure.csv), [21 December GeoJSON](results/dec21.geojson) and [query output](results/queries.txt) |
 
 ## Milestone Progress
 - [x] **8 December (W1):** GitHub repo active, UN SDGs investigated, problem definition & legal/ethical aspects identified, Requirements ready – I.
 - [x] **15 December (W2):** Requirements ready – II, ER diagram (7 entities) & 3 UML design diagrams (Use-Case, Class, Sequence) ready.
-- [ ] **22 December (W3):** PostGIS database realization (>= 200 rows/table), real-life dataset integration, and >= 5 spatial queries.
+- [x] **22 December (W3):** PostGIS database realization (>= 200 rows/table), real-life dataset integration, and >= 5 spatial queries.
 - [ ] **27 December 23:59 (F):** Final report (max 10 pages) uploaded to *hadi*.
 
 ## Design Diagrams

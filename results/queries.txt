@@ -1,0 +1,83 @@
+    day     | district_name | residents | pm25_ug_m3 
+------------+---------------+-----------+------------
+ 2026-12-20 | Altındağ      |     23124 |     19.715
+ 2026-12-20 | Çankaya       |     27337 |     18.944
+ 2026-12-20 | Keçiören      |     26650 |     18.652
+ 2026-12-20 | Yenimahalle   |     26722 |     18.555
+ 2026-12-20 | Mamak         |     26738 |     18.334
+ 2026-12-21 | Altındağ      |     23124 |     22.628
+ 2026-12-21 | Çankaya       |     27337 |     21.852
+ 2026-12-21 | Keçiören      |     26650 |     21.563
+ 2026-12-21 | Yenimahalle   |     26722 |     21.467
+ 2026-12-21 | Mamak         |     26738 |     21.247
+(10 rows)
+
+ district_name | cells | outside_150m 
+---------------+-------+--------------
+ Yenimahalle   |    97 |           77
+ Mamak         |    98 |           76
+ Çankaya       |    96 |           75
+ Keçiören      |    98 |           74
+ Altındağ      |    85 |           64
+(5 rows)
+
+ segment_id |       road_name       | district_name | metres | pm25  
+------------+-----------------------+---------------+--------+-------
+        318 | Atatürk Bulvarı       | Çankaya       |  111.0 | 31.45
+       1542 | Mamak Caddesi         | Mamak         |  102.1 | 31.28
+        621 | Suadiye Caddesi       | Yenimahalle   |   85.4 | 30.17
+        316 | Atatürk Bulvarı       | Çankaya       |   19.5 | 29.90
+       1226 | Oruç Reis Caddesi     | Altındağ      |  111.1 | 29.85
+       1537 | Mamak Caddesi         | Mamak         |   99.3 | 29.71
+        910 | Fatih Caddesi         | Keçiören      |  113.6 | 29.43
+        631 | Suadiye Caddesi       | Yenimahalle   |   85.5 | 29.40
+        315 | Millî Müdafaa Caddesi | Çankaya       |   34.4 | 29.31
+       1165 | Babür Caddesi         | Altındağ      |   85.5 | 29.16
+(10 rows)
+
+ zone_id | district_name | footprint_pct 
+---------+---------------+---------------
+      70 | Çankaya       |         97.58
+      95 | Çankaya       |         66.86
+      12 | Çankaya       |         65.49
+      11 | Çankaya       |         60.46
+       7 | Çankaya       |         59.19
+     157 | Yenimahalle   |         55.28
+     150 | Yenimahalle   |         53.60
+     135 | Yenimahalle   |         53.43
+     156 | Yenimahalle   |         53.01
+     101 | Yenimahalle   |         52.37
+(10 rows)
+
+ zone_id | review_date | reference_id | metres 
+---------+-------------+--------------+--------
+      70 | 2026-12-21  |         1070 |    0.0
+      70 | 2026-12-22  |         1070 |    0.0
+      80 | 2026-12-22  |         1080 |    0.0
+      90 | 2026-12-21  |         1090 |    0.0
+      90 | 2026-12-22  |         1090 |    0.0
+     180 | 2026-12-22  |         1180 |    0.0
+     190 | 2026-12-22  |         1190 |    0.0
+     250 | 2026-12-22  |         1250 |    0.0
+     260 | 2026-12-22  |         1260 |    0.0
+     270 | 2026-12-22  |         1270 |    0.0
+(10 rows)
+
+ district_name | humid_samples | mean_reduction 
+---------------+---------------+----------------
+ Altındağ      |          6461 |           2.62
+ Keçiören      |          7487 |           2.49
+ Yenimahalle   |          7446 |           2.47
+ Çankaya       |          7364 |           2.46
+ Mamak         |          7487 |           2.39
+(5 rows)
+
+ zone_id | district_name | pm25  |                      centre                      
+---------+---------------+-------+--------------------------------------------------
+      95 | Çankaya       | 32.65 | {"type":"Point","coordinates":[32.8545,39.9195]}
+     499 | Mamak         | 31.82 | {"type":"Point","coordinates":[32.9125,39.9315]}
+      94 | Çankaya       | 31.77 | {"type":"Point","coordinates":[32.8535,39.9195]}
+     297 | Keçiören      | 30.74 | {"type":"Point","coordinates":[32.8635,39.9945]}
+      90 | Çankaya       | 30.69 | {"type":"Point","coordinates":[32.8595,39.9185]}
+(5 rows)
+
