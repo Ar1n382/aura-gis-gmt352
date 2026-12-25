@@ -4,6 +4,18 @@
 **Instructor:** Dr. Berk Anbaroğlu  
 **Student / ID:** [Arın / 2230674038]
 
+## Final report and QGIS project
+
+[Read the 10-page PDF](final/01_Rapor/GMT352_Arin_Cilingir_2230674038.pdf) · [Download the Word report](final/01_Rapor/GMT352_Arin_Cilingir_2230674038.docx) · [Explore the map files](final/02_Haritalar/) · [Review the coverage data](final/02_Haritalar/Coverage_474.csv)
+
+**Could 50 fixed stations cover more of the same 474 cells?** In the simulation, the original layout placed 108 cell centres (22.8%) within 150 m of a station. Choosing the site that reached the most additional centres at each step increased coverage to 377 (79.5%). This experiment measures proximity to a station. The exposure estimates below still use the original network.
+
+![Coverage of cell centres in the Çankaya window under the original and alternative layouts](final/02_Haritalar/Coverage.png)
+
+To open the maps, download the repository and keep [AURA_Ankara.qgz](final/02_Haritalar/AURA_Ankara.qgz) beside its six GeoJSON files. In QGIS, toggle the fixed stations and alternative sites to compare layouts. The optional OpenStreetMap basemap requires internet access. The local vectors work offline.
+
+The [generation scripts](final/04_Uretim/) use the existing repository data. Run `maps.py` with GeoPandas, Shapely, NumPy, SciPy and Matplotlib to regenerate the coverage comparison. The other scripts use PyQt5 for diagrams, PyQGIS for the six local layers and python-docx for the Word report. Run them in a working copy because they overwrite their outputs.
+
 ## Project Overview
 **AURA-GIS** is a geospatial engineering system designed to monitor urban particulate matter (PM2.5 and PM10) by fusing sparse fixed air quality reference stations with low-cost mobile sensors mounted on municipal transit vehicles, urban building barriers, and residential population grids.
 
@@ -37,7 +49,7 @@ python3 src/weighted.py
 
 Skip the first command if the demo database already exists. The SQL workflow uses the included CSV files and runs offline. Python is optional for the independent summary.
 
-For **pgAdmin**, run `python3 src/bundle.py > AURA_W3_pgAdmin.sql` from the repository root. Open the generated file in Query Tool on a demo database and execute it. This version embeds both CSV inputs and skips file exports. To review individual queries, run the two SET statements in [queries.sql](sql/queries.sql) and the desired SELECT, excluding psql backslash commands.
+For **pgAdmin**, use the [bundled SQL file](sql/AURA_W3_pgAdmin.sql) or run `python3 src/bundle.py > AURA_W3_pgAdmin.sql` from the repository root. Open the generated file in Query Tool on a demo database and execute it. This version embeds both CSV inputs and skips file exports. To review individual queries, run the two SET statements in [queries.sql](sql/queries.sql) and the desired SELECT, excluding psql backslash commands.
 
 ### Repository guide
 
@@ -54,6 +66,7 @@ For **pgAdmin**, run `python3 src/bundle.py > AURA_W3_pgAdmin.sql` from the repo
 - [x] **8 December (W1):** GitHub repo active, UN SDGs investigated, problem definition & legal/ethical aspects identified, Requirements ready – I.
 - [x] **15 December (W2):** Requirements ready – II, ER diagram (7 entities) & 3 UML design diagrams (Use-Case, Class, Sequence) ready.
 - [x] **22 December (W3):** PostGIS database realization (>= 200 rows/table), real-life dataset integration, and >= 5 spatial queries.
+- [x] **Final report:** PDF, Word document and station placement analysis available in this repository.
 - [ ] **27 December 23:59 (F):** Final report (max 10 pages) uploaded to *hadi*.
 
 ## Design Diagrams
