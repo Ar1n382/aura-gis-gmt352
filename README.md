@@ -1,8 +1,8 @@
 # AURA-GIS: Urban Air Quality & SDG 11.6.2 Exposure Monitoring System
 
-**Course:** GMT 352 — Geographical Information Systems (Hacettepe University, Department of Geomatics Engineering)  
+**Course:** GMT 352 — Geographical Information Systems  
 **Instructor:** Dr. Berk Anbaroğlu  
-**Student / ID:** [Arın / 2230674038]
+**Student / ID:** [Arın Çilingir / 2230674038]
 
 ## Final report and QGIS project
 
